@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ka-Chow! Lightning McQueen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Bangers&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Racing Sans One', cursive;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated racing stripes background */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 50px,
+                rgba(255, 0, 0, 0.03) 50px,
+                rgba(255, 0, 0, 0.03) 100px
+            );
+            animation: stripes 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes stripes {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100px); }
+        }
+
+        /* Checkered flag corners */
+        .checkered-corner {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: repeating-conic-gradient(
+                #fff 0deg 90deg,
+                #222 90deg 180deg
+            );
+            background-size: 30px 30px;
+            opacity: 0.15;
+        }
+
+        .checkered-corner.top-left {
+            top: -50px;
+            left: -50px;
+            transform: rotate(-45deg);
+        }
+
+        .checkered-corner.bottom-right {
+            bottom: -50px;
+            right: -50px;
+            transform: rotate(135deg);
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 4rem;
+            color: #ff1744;
+            text-shadow: 
+                4px 4px 0 #ffd600,
+                6px 6px 0 rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+            letter-spacing: 4px;
+            animation: titlePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #ffd600;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .image-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .lightning-frame {
+            background: linear-gradient(145deg, #ff1744, #d50000);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 
+                0 20px 60px rgba(255, 23, 68, 0.4),
+                inset 0 2px 10px rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lightning-frame::before {
+            content: '95';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-family: 'Bangers', cursive;
+            font-size: 3rem;
+            color: rgba(255,255,255,0.2);
+            pointer-events: none;
+        }
+
+        .lightning-image {
+            width: 100%;
+            max-width: 570px;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            background: #222;
+        }
+
+        .loading {
+            width: 100%;
+            height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #222;
+            border-radius: 12px;
+            color: #ff1744;
+            font-size: 2rem;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid #333;
+            border-top-color: #ff1744;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .kachow-btn {
+            margin-top: 30px;
+            padding: 18px 50px;
+            font-family: 'Bangers', cursive;
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            background: linear-gradient(145deg, #ffd600, #ffab00);
+            border: none;
+            border-radius: 50px;
+            color: #1a1a2e;
+            cursor: pointer;
+            box-shadow: 
+                0 8px 30px rgba(255, 214, 0, 0.4),
+                inset 0 2px 10px rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kachow-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 15px 40px rgba(255, 214, 0, 0.5),
+                inset 0 2px 10px rgba(255,255,255,0.3);
+        }
+
+        .kachow-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .kachow-btn::after {
+            content: '⚡';
+            position: absolute;
+            right: 20px;
+            animation: bolt 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes bolt {
+            0% { transform: translateX(0) rotate(0deg); }
+            100% { transform: translateX(3px) rotate(10deg); }
+        }
+
+        .quote {
+            margin-top: 25px;
+            font-size: 1.3rem;
+            color: #fff;
+            opacity: 0.9;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            max-width: 500px;
+            line-height: 1.4;
+        }
+
+        .quote::before {
+            content: '"';
+            font-size: 2rem;
+            color: #ffd600;
+        }
+
+        .quote::after {
+            content: '"';
+            font-size: 2rem;
+            color: #ffd600;
+        }
+
+        .counter {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Speed lines animation on refresh */
+        .speed-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0;
+        }
+
+        .speed-lines.active {
+            animation: speedFlash 0.5s ease-out;
+        }
+
+        @keyframes speedFlash {
+            0% { 
+                opacity: 1;
+                background: linear-gradient(90deg, 
+                    transparent 0%, 
+                    rgba(255,23,68,0.3) 20%,
+                    transparent 40%,
+                    rgba(255,214,0,0.3) 60%,
+                    transparent 80%
+                );
+            }
+            100% { opacity: 0; }
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .lightning-image, .loading {
+                height: 280px;
+            }
+            
+            .kachow-btn {
+                font-size: 1.4rem;
+                padding: 15px 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="checkered-corner top-left"></div>
+    <div class="checkered-corner bottom-right"></div>
+    <div class="speed-lines" id="speedLines"></div>
+
+    <div class="container">
+        <h1>KA-CHOW!</h1>
+        <p class="subtitle">Lightning McQueen Gallery</p>
+        
+        <div class="image-container">
+            <div class="lightning-frame">
+                <div class="loading" id="loading">
+                    <div class="loading-spinner"></div>
+                </div>
+                <img class="lightning-image" id="mcqueenImage" style="display: none;" alt="Lightning McQueen">
+            </div>
+        </div>
+        
+        <button class="kachow-btn" onclick="loadNewImage()">KA-CHOW!</button>
+        
+        <p class="quote" id="quote">I am speed.</p>
+        
+        <p class="counter" id="counter">Images loaded: 0</p>
+    </div>
+
+    <script>
+        // Your Lightning McQueen images!
+        // Add more by saving images to the 'images' folder as mcqueen4.jpg, etc.
+        // Then add them to this list:
+        let allImages = [
+            'images/mcqueen1.jpg',
+            'images/mcqueen2.jpg',
+            'images/mcqueen3.jpg',
+            // Add more here: 'images/mcqueen4.jpg',
+        ];
+
+        // Famous Lightning McQueen quotes
+        const quotes = [
+            "I am speed.",
+            "Ka-chow!",
+            "I'm a precision instrument of speed and aerodynamics.",
+            "Speed. I am speed.",
+            "Float like a Cadillac, sting like a Beemer.",
+            "I'm faster than fast, quicker than quick!",
+            "I eat losers for breakfast.",
+            "I create feelings in others that they themselves don't understand.",
+            "Turn right to go left!",
+            "I'm a race car, baby!",
+            "I'm not just a race car, I'm the race car!",
+            "Pit stop? I don't need no stinking pit stop!",
+            "Life's a journey. Enjoy the trip."
+        ];
+
+        let imageCount = 0;
+        let lastImageIndex = -1;
+
+        function getRandomImage() {
+            let index;
+            do {
+                index = Math.floor(Math.random() * allImages.length);
+            } while (index === lastImageIndex && allImages.length > 1);
+            lastImageIndex = index;
+            return allImages[index];
+        }
+
+        function getRandomQuote() {
+            return quotes[Math.floor(Math.random() * quotes.length)];
+        }
+
+        function showSpeedLines() {
+            const speedLines = document.getElementById('speedLines');
+            speedLines.classList.remove('active');
+            void speedLines.offsetWidth; // Trigger reflow
+            speedLines.classList.add('active');
+        }
+
+        function loadNewImage() {
+            const img = document.getElementById('mcqueenImage');
+            const loading = document.getElementById('loading');
+            const quote = document.getElementById('quote');
+            const counter = document.getElementById('counter');
+            
+            showSpeedLines();
+            
+            // Brief loading animation for effect
+            img.style.display = 'none';
+            loading.style.display = 'flex';
+            
+            // Get random image
+            const imageUrl = getRandomImage();
+            
+            // Small delay for visual effect
+            setTimeout(() => {
+                img.src = imageUrl;
+                img.style.display = 'block';
+                loading.style.display = 'none';
+                imageCount++;
+                counter.textContent = `Ka-chows: ${imageCount}`;
+                quote.textContent = getRandomQuote();
+            }, 300);
+        }
+
+        // Load first image on page load
+        window.onload = function() {
+            loadNewImage();
+        };
+        
+        // Also load new image on spacebar press
+        document.addEventListener('keydown', function(e) {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                loadNewImage();
+            }
+        });
+    </script>
+</body>
+</html>
+
